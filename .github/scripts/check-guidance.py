@@ -59,7 +59,8 @@ def check(root):
 
     template = root / TEMPLATE
     if template.is_file() and not section(template.read_text(encoding='utf-8'), SAFETY):
-        errors.append(f'{TEMPLATE}: missing or empty "{SAFETY}" safety section')
+        # ASCII only: a Windows console may not encode the Polish heading.
+        errors.append(f'{TEMPLATE}: missing or empty safety section (## Bezpieczenstwo)')
 
     sources = [root / name for name in REQUIRED if (root / name).is_file()]
     sources.extend((root / 'procedury/onboarding').rglob('*.md'))
