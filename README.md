@@ -54,3 +54,11 @@ Metoda, na której stoi ten system, to **LLM Wiki** Andreja Karpathy'ego: Ty my�
 
 Adres tego repozytorium (kod źródłowy): https://github.com/edelop/edelop-os
 Gotową paczkę dla znajomych pobiera się stamtąd przyciskiem **Code** > **Download ZIP**.
+
+## Licencja
+
+- Skrypty, workflowy i kod - pliki w `.github/` oraz pliki `*.sh`, `*.py`, `*.yml` i `*.html` (np. `procedury/onboarding/szablony/kokpit.html`) - są na licencji MIT: [LICENSE](LICENSE).
+- Treść w markdown (procedury, szablony, przewodniki, ten plik) jest na licencji Creative Commons Attribution 4.0 International (CC BY 4.0): [LICENSE-CONTENT](LICENSE-CONTENT).
+- Jeśli plik pasuje do obu opisów (np. plik `.md` w `.github/`) albo do żadnego, obowiązuje licencja treści CC BY 4.0.
+
+Korzystając z treści na CC BY 4.0, podaj autora (Edelop), dodaj link do licencji i zaznacz, jeśli coś zmieniłaś/eś.
