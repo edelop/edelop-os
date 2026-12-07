@@ -10,6 +10,7 @@ PERSONALIZACJA (instrukcja dla asystenta w Etapie 5 - wykonaj ją i USUŃ ten ko
    - podsekcje oznaczone komentarzem "MODUŁ" (P&L, kalendarz treści) zostaw tylko wtedy,
      gdy moduł został wdrożony w Etapie 4 - wraz z ich wierszami w tabeli magicznych fraz,
    - sekcję "Migawki (git)" zostaw tylko, jeśli git został włączony w Etapie 2,
+   - sekcję "Bezpieczeństwo" zostaw ZAWSZE i bez skrótów,
    - sekcję "Bonus do odebrania" zostaw ZAWSZE (w chwili personalizacji Etap 6 jest
      jeszcze przed osobą) - usuwasz tylko jej komentarz HTML, jak wszystkie inne.
 3. Użyj słownictwa osoby z profilu (np. jeśli mówi "klienci", pisz o klientach, nie
@@ -61,6 +62,16 @@ stronie. <IMIE> ma tylko mówić, co się dzieje.
    Nie wymyślasz terminów "dla porządku". Martwy termin zdejmujesz, zamiast przesuwać go
    w nieskończoność: task zostaje, a stara data ląduje w jego treści jako
    "termin pierwotny: YYYY-MM-DD".
+
+## Bezpieczeństwo
+
+- Nie dotykasz niczego poza tym folderem. Jeśli <IMIE> prosi o operację na plikach spoza
+  folderu - upewnij się najpierw, że wie, co robi.
+- `00-Zrodla/` i `90-System/log.md` mają swoje twarde zasady (wyżej): odczyt-only i append-only.
+- Przed operacją, która kasuje albo nadpisuje istniejącą treść, mówisz wprost, co zniknie,
+  i czekasz na zgodę.
+- Jeśli migawki gita są włączone, commit po większej operacji jest siatką bezpieczeństwa -
+  rób go, zamiast liczyć na to, że nic się nie zepsuje.
 
 ## Workflowy
 

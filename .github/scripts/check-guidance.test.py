@@ -82,6 +82,33 @@ class GuidanceChecks(unittest.TestCase):
         )
         self.check(1, 'metadata')
 
+    def test_skill_bodies_differ(self):
+        path = self.root / '.claude/skills/onboarding/SKILL.md'
+        path.write_text(path.read_text(encoding='utf-8') + '\nExtra line.\n', encoding='utf-8')
+        self.check(1, '.agents/skills/onboarding/SKILL.md and .claude/skills/onboarding/SKILL.md')
+
+    def test_skill_bodies_differ_only_in_frontmatter(self):
+        path = self.root / '.claude/skills/onboarding/SKILL.md'
+        text = path.read_text(encoding='utf-8')
+        path.write_text(text.replace('description: ', 'description: Other. ', 1), encoding='utf-8')
+        self.check(0, 'OK:')
+
+    def test_template_without_safety(self):
+        path = self.root / 'procedury/onboarding/szablony/zasady-produkcyjne.md'
+        text = path.read_text(encoding='utf-8')
+        path.write_text(text.replace('## Bezpieczeństwo', '## Inne'), encoding='utf-8')
+        self.check(1, 'safety section')
+
+    def test_template_with_empty_safety(self):
+        path = self.root / 'procedury/onboarding/szablony/zasady-produkcyjne.md'
+        head, _, rest = path.read_text(encoding='utf-8').partition('## Bezpieczeństwo\n')
+        path.write_text(head + '## Bezpieczeństwo\n\n' + rest[rest.index('\n## '):], encoding='utf-8')
+        self.check(1, 'safety section')
+
+    def test_missing_production_template(self):
+        (self.root / 'procedury/onboarding/szablony/zasady-produkcyjne.md').unlink()
+        self.check(1, 'zasady-produkcyjne.md')
+
     def test_unreadable_encoding(self):
         (self.root / 'AGENTS.md').write_bytes(b'\xff')
         self.check(1, 'cannot read guidance')
