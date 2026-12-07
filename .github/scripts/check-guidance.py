@@ -7,7 +7,23 @@ from pathlib import Path
 
 ROUTER = 'procedury/onboarding/README.md'
 SKILLS = ('.agents/skills/onboarding/SKILL.md', '.claude/skills/onboarding/SKILL.md')
-REQUIRED = ('AGENTS.md', 'CLAUDE.md', ROUTER, *SKILLS)
+TEMPLATE = 'procedury/onboarding/szablony/zasady-produkcyjne.md'
+SAFETY = '## Bezpieczeństwo'
+REQUIRED = ('AGENTS.md', 'CLAUDE.md', ROUTER, TEMPLATE, *SKILLS)
+FRONTMATTER = re.compile(r'\A---\n.*?\n---\n', re.S)
+
+
+def section(text, heading):
+    """Return the non-blank lines under a level-2 heading, up to the next one."""
+    lines, inside = [], False
+    for line in text.splitlines():
+        if line.startswith('## '):
+            if inside:
+                break
+            inside = line.strip() == heading
+        elif inside and line.strip():
+            lines.append(line)
+    return lines
 
 
 def check(root):
@@ -34,6 +50,16 @@ def check(root):
                 errors.append(f'{name}: skill must reference the shared router')
             if not re.search(r'\A---\nname: onboarding\ndescription: .+\n---\n', text):
                 errors.append(f'{name}: missing onboarding skill metadata')
+
+    skills = [root / name for name in SKILLS]
+    if all(path.is_file() for path in skills):
+        bodies = {FRONTMATTER.sub('', path.read_text(encoding='utf-8'), count=1) for path in skills}
+        if len(bodies) > 1:
+            errors.append(f'{SKILLS[0]} and {SKILLS[1]}: skill bodies differ after the frontmatter')
+
+    template = root / TEMPLATE
+    if template.is_file() and not section(template.read_text(encoding='utf-8'), SAFETY):
+        errors.append(f'{TEMPLATE}: missing or empty "{SAFETY}" safety section')
 
     sources = [root / name for name in REQUIRED if (root / name).is_file()]
     sources.extend((root / 'procedury/onboarding').rglob('*.md'))

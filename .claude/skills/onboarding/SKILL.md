@@ -3,23 +3,11 @@ name: onboarding
 description: Start or continue Edelop OS onboarding, explain onboarding progress, or resume a lesson when the user asks to do so. Do not start lessons during unrelated work solely because onboarding is incomplete.
 ---
 
-Ten skill jest nakładką. Cała treść onboardingu mieszka w `procedury/onboarding/`
-i działa tak samo bez tego skilla - wystarczy powiedzieć asystentowi magiczną frazę.
+Read `procedury/onboarding/README.md` from the repository root and follow its router.
+Read `.onboarding/postep.md` and `.onboarding/profil.md`, then only the current stage.
+The shared procedures are authoritative; do not duplicate their lesson content here.
 
-Zacznij od przeczytania `procedury/onboarding/README.md` - to jest router etapów
-i zasady prowadzenia lekcji. Potem prowadź użytkownika przez etapy po kolei,
-czytając je z plików:
-
-1. `procedury/onboarding/etapy/etap-0-start.md`
-2. `procedury/onboarding/etapy/etap-1-baza-wiedzy.md`
-3. `procedury/onboarding/etapy/etap-2-codzienny-workflow.md`
-4. `procedury/onboarding/etapy/etap-3-obszary-zycia.md`
-5. `procedury/onboarding/etapy/etap-4-moduly-specjalne.md`
-6. `procedury/onboarding/etapy/etap-5-dashboard-final.md`
-7. `procedury/onboarding/etapy/etap-6-kokpit.md` (bonus)
-
-Wczytuj TYLKO bieżący etap, nigdy kilka naraz.
-
-Postęp zapisuj w `.onboarding/postep.md`, profil w `.onboarding/profil.md` - tak jak
-opisują to pliki etapów. Nie duplikuj tutaj treści etapów: gdy się rozjadą, źródłem
-prawdy jest `procedury/`.
+The assistant shall follow `AGENTS.md` for shared rules and obtain consent before
+replacing existing content. Exercises remain the learner's responsibility.
+If the user asks for unrelated work, then the assistant shall handle that request
+without starting a lesson because an onboarding stage is incomplete.
