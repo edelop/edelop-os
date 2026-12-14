@@ -1,7 +1,10 @@
 # Repository checks
 
-Run from the repository root with Python 3.12 or later and Bash. On Windows,
-use Git Bash for the shell commands; the learner's app workflow does not require it.
+Before a pull request, run `mise run check:fast` from the repository root. It needs
+[mise](https://mise.jdx.dev) and Bash (on Windows, Git Bash) and runs the commands
+below with the pinned Python from `mise.toml`; it fails if no test file is found.
+Without mise, run the commands directly with Python 3.12 or later and Bash; the
+learner's app workflow does not require either.
 
 ```sh
 python .github/scripts/check-guidance.test.py
@@ -10,7 +13,7 @@ bash .github/scripts/kit-clean.test.sh
 bash .github/scripts/kit-clean.sh
 ```
 
-The workflow runs the same commands on Linux and Windows. The Linux check retains
+The workflow runs `mise run check:fast` on Linux and Windows. The Linux check retains
 the `kit-clean` name; the additional Windows check is named `kit-clean-windows`.
 Test fixtures use disposable copies and do not require commits or an author identity.
 Shell scripts use LF line endings on both platforms through `.gitattributes`.
